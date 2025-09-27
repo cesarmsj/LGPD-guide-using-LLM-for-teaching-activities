@@ -1,0 +1,35 @@
+<div class="container">
+  <div class="onde-estou">
+    <p>
+      <a routerLink="/admin">Administração</a> |
+      <a routerLink="/sessoes">Sessões</a> | Sessao #{{ sessaoIndex + 1 }}: respostas do TAM
+    </p>
+  </div>
+
+  <div *ngIf="respostas$ | async; else loading" class="tabela-respostas">
+    <table>
+      <thead>
+        <tr>
+          <th>Data e Hora</th>
+          <th>Questão</th>
+          <th>Resposta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of respostas$ | async">
+          <td>{{ formatarDataHora(r.dataHora) }}</td>
+          <td>{{ r.questao.questao }}</td>
+          <td>
+            {{ r.resposta }} - {{
+              traduzirResposta(r.resposta)
+            }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #loading>
+    <p>Nenhuma resposta foi registrada ainda</p>
+  </ng-template>
+</div>

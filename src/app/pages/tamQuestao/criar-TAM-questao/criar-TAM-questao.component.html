@@ -1,0 +1,30 @@
+<div class="container">
+  <div class="onde-estou">
+    <p>
+      <a routerLink="/admin">Administração</a> |
+      <a routerLink="/listar-tam-questoes">Lista de Questões do TAM</a> |
+      Criar nova questão para o TAM
+    </p>
+  </div>
+
+  <div *ngIf="tamQuestaoForm.invalid && (tamQuestaoForm.dirty || tamQuestaoForm.touched)" class="alert">
+    <div *ngIf="tamQuestaoForm.get('questao')?.errors?.['required']">Por favor informe a questão.</div>
+    <div *ngIf="tamQuestaoForm.get('questao')?.errors?.['minlength']">A questão deve ter no mínimo 10 caracteres.</div>
+  </div>
+
+  <form [formGroup]="tamQuestaoForm" (ngSubmit)="inserir()" class="formulario">
+    <label for="questao"
+      >Questão:<br />
+      <textarea
+        rows="6"
+        cols="200"
+        formControlName="questao"
+        placeholder="Informe a questão a ser abordada"
+        required
+      ></textarea></label
+    ><br />
+    <button [ngClass]="tamQuestaoForm.valid ? 'botaoAdicionar' : 'botaoAdicionarDesabilitado'" type="submit" [disabled]="!tamQuestaoForm.valid">
+      <p>Adicionar</p>
+    </button>
+  </form>
+</div>

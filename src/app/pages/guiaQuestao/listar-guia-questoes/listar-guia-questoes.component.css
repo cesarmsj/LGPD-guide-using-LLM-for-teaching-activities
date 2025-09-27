@@ -1,0 +1,35 @@
+.questoes-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.questoes-tabela th, .questoes-tabela td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.questoes-tabela th {
+  background-color: #2667ca;
+  color: white;
+  font-weight: bold;
+}
+
+.questoes-tabela tr:nth-child(odd) {
+  background-color: #f9f9f9; /* Cor de fundo para as linhas ímpares */
+}
+
+.questoes-tabela tr:nth-child(even) {
+  background-color: #ffffff; /* Cor de fundo para as linhas pares */
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.actions ng-icon {
+  cursor: pointer;
+}

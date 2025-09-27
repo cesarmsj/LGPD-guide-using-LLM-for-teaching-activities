@@ -1,0 +1,11 @@
+<div class="cabecalho">
+  <div class="titulo">{{titulo}}</div>
+  <div *ngIf="(logged | async)">
+    <div (click)="logout()" class="botaoLogout" >
+      <ng-icon name="hero-arrow-left-on-rectangle-solid" [size]="getSizeForIcon().toString()"></ng-icon>
+      <p style="margin-top: auto;">Click here to sign out</p>
+    </div>
+  </div>
+
+</div>
+

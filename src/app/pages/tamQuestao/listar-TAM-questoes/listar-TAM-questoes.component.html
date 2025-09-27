@@ -1,0 +1,63 @@
+<div class="container">
+  <div class="onde-estou">
+    <p><a routerLink="/admin">Administração</a> | Respostas do TAM (resumo)</p>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Questão</th>
+        <th></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody *ngIf="questoes$ | async as questoes; else loading">
+      <tr *ngFor="let q of questoes">
+        <td>{{ q.questao }}</td>
+        <td>
+          <button
+            class="acao-btn"
+            (click)="irParaEdicao(q.key)"
+            title="Editar"
+          >
+            <ng-icon
+              name="hero-pencil-solid"
+              size="20"
+              color="#2667CA"
+            ></ng-icon>
+          </button>
+        </td>
+        <td>
+          <button
+            class="acao-btn"
+            (click)="excluirQuestao(q.key)"
+            title="Excluir"
+          >
+            <ng-icon
+              name="hero-trash-solid"
+              size="20"
+              color="#CA2626"
+            ></ng-icon>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #loading>
+    <p>Nenhuma questão foi cadastrada ainda</p>
+  </ng-template>
+
+  <div class="options">
+    <a routerLink="/criar-tam-questao">
+      <div class="add-link">
+        <ng-icon
+        name="hero-plus-circle-solid"
+        size="20"
+        color="#2667CA"
+      ></ng-icon>
+      <span>Adicionar nova questão ao TAM</span>
+      </div>
+    </a>
+  </div>
+</div>

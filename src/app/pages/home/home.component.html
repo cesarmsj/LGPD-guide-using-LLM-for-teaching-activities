@@ -1,0 +1,34 @@
+<div class="intro">
+  <p>This guide will help you better understand the General Data Protection Law (LGPD), but to proceed, it is important that you read and accept the consent agreement, and also let us know if this is your first time using this system.</p>
+</div>
+<div id="tcle">
+  <pdf-viewer
+      [src]="pdfSrc"
+      [rotation]="0"
+      [original-size]="false"
+      [show-all]="true"
+      [fit-to-page]="false"
+      [zoom]="1"
+      [zoom-scale]="'page-width'"
+      [stick-to-page]="false"
+      [render-text]="true"
+      [external-link-target]="'blank'"
+      [autoresize]="true"
+      style="width: 50%; height: 450px; margin: 0 auto"
+    ></pdf-viewer>
+</div>
+<div id="formulario">
+  <form [formGroup]="sessaoForm" (ngSubmit)="criarSessao()">
+    <label>
+      <input type="checkbox" formControlName="aceiteTermos" #aceiteTermos> I accept the terms and conditions.
+    </label>
+    <br>
+    <label>
+      <input type="checkbox" formControlName="primeiroUso"> This is my first time using this guide.
+    </label>
+    <button [ngClass]="aceiteTermos.checked ? 'botaoAceitarTermos' : 'botaoAceitarTermosDesativado'" type="submit" [disabled]="!aceiteTermos.checked">
+      <ng-icon name="hero-arrow-right-circle-solid" [size]="getSizeForIcon().toString()" ></ng-icon>
+      <p>Click here to proceed</p>
+    </button>
+  </form>
+</div>

@@ -1,0 +1,26 @@
+{
+  "hosting": {
+    "source": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "frameworksBackend": {
+      "region": "us-east1"
+    },
+    "resource": {
+      "constraints": [
+        {
+          "type": "size",
+          "min": "1KB",
+          "max": "5MB",
+          "description": "Resource size must be between 1KB and 5MB"
+        }
+      ]
+    }
+  },
+  "database": {
+    "rules": "database.rules.json"
+  }
+}

@@ -1,0 +1,57 @@
+<div class="container">
+  <div class="onde-estou">
+    <p>
+      <a routerLink="/admin">Administração</a> |
+      <a routerLink="/sessoes">Sessões</a> | Interações registradas para a
+      sessão {{ sessaoKey }}
+    </p>
+  </div>
+
+  <div *ngIf="interacoesAgrupadas$ | async; else loading">
+    <div class="card">
+      <div class="card-content">
+        <div *ngFor="let grupo of interacoesAgrupadas$ | async">
+          <div *ngIf="grupo" class="grupo-container">
+            <h1>{{ grupo.titulo }}</h1>
+            <div class="grupo-detalhes">
+              <p><b>Questão:</b> {{ grupo.questao }}</p>
+              <p><b>Questão Resumida:</b> {{ grupo.questaoResumida }}</p>
+            </div>
+            <div class="grupo-avaliacoes" *ngIf="grupo.avaliacoes">
+                <div class="criterios">
+                  <span *ngFor="let criterio of grupo.avaliacoes | keyvalue" class="criterio">
+                    {{ criterio.key }}:
+                  <span class="estrelas">
+                    <svg
+                      *ngFor="let estrela of [1, 2, 3, 4, 5]; let i = index"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      class="star"
+                      [ngClass]="{ ativa: i < criterio.value}"
+                    >
+                      <path
+                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.262 3.87a1 1 0 00.95.69h4.061c.969 0 1.371 1.24.588 1.81l-3.287 2.39a1 1 0 00-.364 1.118l1.263 3.87c.3.92-.755 1.688-1.54 1.118l-3.287-2.39a1 1 0 00-1.176 0l-3.287 2.39c-.785.57-1.84-.197-1.54-1.118l1.262-3.87a1 1 0 00-.364-1.118l-3.287-2.39c-.783-.57-.38-1.81.588-1.81h4.061a1 1 0 00.95-.69l1.262-3.87z"
+                      />
+                    </svg>
+                  </span>
+                  </span>
+                </div>
+            </div>
+            <div class="grupo-interacoes">
+              <div *ngFor="let interacao of grupo.interacoes">
+                <p>{{ interacao.dataHora | date : "short" : "pt-BR" }}</p>
+                <p><b>Professor: </b>{{ interacao.mensagemProfessor }}</p>
+                <p><b>Resposta: </b>{{ interacao.respostaLLM }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p>Nenhuma interação foi cadastrada ainda</p>
+</ng-template>

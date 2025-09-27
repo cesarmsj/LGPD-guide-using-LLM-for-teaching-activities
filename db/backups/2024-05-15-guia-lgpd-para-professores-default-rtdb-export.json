@@ -1,0 +1,47 @@
+{
+  "guiaQuestoes": {
+    "-Nxo6loXcu3X3bDpFQ8N": {
+      "questao": "A Lei Geral de Proteção de Dados (LGPD) é uma legislação brasileira que tem como objetivo garantir a proteção dos dados pessoais dos cidadãos, regulamentando a forma como as informações são coletadas, armazenadas, utilizadas e compartilhadas por organizações públicas e privadas. Ela foi inspirada no Regulamento Geral de Proteção de Dados (GDPR) da União Europeia e entrou em vigor no Brasil em setembro de 2020.\n\nNo contexto dos Institutos de Ensino Superior, a LGPD é de extrema importância, pois essas instituições lidam diariamente com uma grande quantidade de dados pessoais de alunos, professores, funcionários e outros envolvidos. Isso inclui informações como registros acadêmicos, histórico escolar, dados de contato e até mesmo informações sensíveis, como origem étnica, religião e saúde.\n\nOs professores, como responsáveis pelo processo de ensino e aprendizagem, desempenham um papel crucial na conformidade com a LGPD. Eles precisam estar cientes das diretrizes da lei e garantir que quaisquer dados pessoais dos alunos sejam tratados com o devido cuidado e proteção. Isso pode envolver práticas como obter consentimento para o uso de dados, manter registros precisos, garantir a segurança da informação e educar os alunos sobre a importância da privacidade de dados.\n\nVocê já teve algum contato prévio com a LGPD? Se sim, como você percebe que ela pode impactar o ambiente educacional em que atuamos? Se não, gostaria de saber mais sobre como essa legislação pode influenciar nossa prática pedagógica e o tratamento dos dados dos alunos?",
+      "questaoResumida": "O parágrafo seguinte deve ter relação com a LGPD, caso não tenha, sugira que envie uma pergunta sobre a lei. Espera-se que seja uma resposta do professor dizendo se ele já teve contato com a LGPD, se não, se ele gostaria de saber mais sobre a lei."
+    },
+    "-NxtIBVX9NNKARTM-wPf": {
+      "questao": "nova questão de teste",
+      "questaoResumida": ""
+    }
+  },
+  "sessoesProfessores": {
+    "-Nxw4uPBzNwW0XhK4QAF": {
+      "aceiteTermos": true,
+      "primeiroUso": false
+    }
+  },
+  "tamQuestoes": {
+    "-NxZj2L6FEXnF-FPOkTF": {
+      "questao": "Minha interação com o Guia LGPD é clara e compreensível?"
+    },
+    "-NxtE_w0UoZdHybfmDYw": {
+      "questao": "Interagir com o Guia LGPD requer muito esforço mental?"
+    },
+    "-NxtHXo1PXzcRmuGuSVF": {
+      "questao": "Eu considero o Guia fácil de usar?"
+    },
+    "-NxtHZCgV1JHwJPLW6gX": {
+      "questao": "Acho fácil fazer com que o sistema faça o que eu quero"
+    },
+    "-NxtHa0Z5KvWsE39D99B": {
+      "questao": "É fácil lembrar como usar o Guia"
+    },
+    "-NxtHbB3Y-HGCUCtccMv": {
+      "questao": "O Guia me ajudou a compreender conceitos e diretrizes fundamentais da LGPD"
+    },
+    "-NxtHcn3yCGAFNpe4j-C": {
+      "questao": "O Guia me ajudou a me adequar às diretrizes da LGPD"
+    },
+    "-NxtHimJR3nZaCZq6_1j": {
+      "questao": "Usar o Guia foi mais prático do que pesquisar e tirar dúvidas sobre a LGPD por outros meios"
+    },
+    "-NxtHkLg5HL-1Ss8FxFa": {
+      "questao": "Tendo acesso ao Guia, pretendo continuar utilizando-o"
+    }
+  }
+}

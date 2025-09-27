@@ -1,0 +1,195 @@
+<div class="container">
+  <div class="onde-estou mb-3">
+    <p>
+      <a routerLink="/admin">Administração</a> |
+      <a routerLink="/listar-guia-questoes">Lista de Questões do Guia</a> |
+      Editar questão do guia
+    </p>
+  </div>
+
+  <div
+    *ngIf="
+      guiaQuestaoForm.invalid &&
+      (guiaQuestaoForm.dirty || guiaQuestaoForm.touched)
+    "
+    class="alert alert-danger mb-3"
+  >
+    <div *ngIf="guiaQuestaoForm.get('questao')?.errors?.['required']">
+      É necessário informar a questão.
+    </div>
+    <div *ngIf="guiaQuestaoForm.get('questao')?.errors?.['minlength']">
+      A questão deve ter no mínimo 10 caracteres.
+    </div>
+  </div>
+
+  <div *ngIf="key != null">
+    <form
+      [formGroup]="guiaQuestaoForm"
+      (ngSubmit)="editar(key)"
+      class="formulario"
+    >
+      <div class="scrollable-container">
+        <div class="row mb-3">
+          <div class="col-12">
+            <label for="questao">Questão:</label>
+            <textarea
+              id="questao"
+              rows="6"
+              formControlName="questao"
+              class="form-control"
+              placeholder="Informe a questão a ser abordada"
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12">
+            <label for="questaoResumida">Questão resumida:</label>
+            <textarea
+              id="questaoResumida"
+              rows="3"
+              formControlName="questaoResumida"
+              class="form-control"
+              placeholder="Resuma a questão em poucas palavras"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12">
+            <label for="alternativaA">Alternativa A:</label>
+            <input
+              id="alternativaA"
+              formControlName="alternativaA"
+              class="form-control"
+              placeholder="Descreva a alternativa aqui"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12">
+            <label for="alternativaB">Alternativa B:</label>
+            <input
+              id="alternativaB"
+              formControlName="alternativaB"
+              class="form-control"
+              placeholder="Descreva a alternativa aqui"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12">
+            <label for="alternativaC">Alternativa C:</label>
+            <input
+              id="alternativaC"
+              formControlName="alternativaC"
+              class="form-control"
+              placeholder="Descreva a alternativa aqui"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12">
+            <label for="alternativaD">Alternativa D:</label>
+            <input
+              id="alternativaD"
+              formControlName="alternativaD"
+              class="form-control"
+              placeholder="Descreva a alternativa aqui"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12">
+            <label>Alternativa Correta:</label>
+            <div class="form-check">
+              <input
+                type="radio"
+                formControlName="alternativaCorreta"
+                id="alternativaCorretaA"
+                value="A"
+                class="form-check-input"
+              />
+              <label class="form-check-label" for="alternativaCorretaA"
+                >A</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                type="radio"
+                formControlName="alternativaCorreta"
+                id="alternativaCorretaB"
+                value="B"
+                class="form-check-input"
+              />
+              <label class="form-check-label" for="alternativaCorretaB"
+                >B</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                type="radio"
+                formControlName="alternativaCorreta"
+                id="alternativaCorretaC"
+                value="C"
+                class="form-check-input"
+              />
+              <label class="form-check-label" for="alternativaCorretaC"
+                >C</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                type="radio"
+                formControlName="alternativaCorreta"
+                id="alternativaCorretaD"
+                value="D"
+                class="form-check-input"
+              />
+              <label class="form-check-label" for="alternativaCorretaD"
+                >D</label
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12">
+            <label for="imagem">Imagem:</label>
+            <input
+              type="file"
+              id="imagem"
+              (change)="onFileSelected($event)"
+              class="form-control"
+            />
+          </div>
+        </div>
+
+        <div *ngIf="imagemBase64" class="row mb-3">
+          <div class="col-12">
+            <p>Imagem Atual:</p>
+            <img [src]="imagemBase64" alt="Imagem" class="img-thumbnail" />
+          </div>
+        </div>
+      </div><br />
+      <div class="row">
+        <div class="col-12">
+          <button
+            [ngClass]="
+              guiaQuestaoForm.valid ? 'btn btn-primary' : 'btn btn-secondary'
+            "
+            type="submit"
+            [disabled]="!guiaQuestaoForm.valid"
+          >
+            Atualizar
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

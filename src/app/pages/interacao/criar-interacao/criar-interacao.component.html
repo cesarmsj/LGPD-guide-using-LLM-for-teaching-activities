@@ -1,0 +1,273 @@
+<div class="content-overlay"></div>
+<div *ngIf="!fim" class="container-questoes">
+  <div
+    #batePapo
+    [ngClass]="limiteInteracao$.getValue() !== 3 ? 'bate-papo' : 'inicio'"
+  >
+    <div class="intro">
+      <div class="row">
+        <div class="col-2">
+          <div *ngIf="questaoGuia?.imagem" class="imagem-container">
+            <img
+              [src]="questaoGuia?.imagem"
+              alt="Imagem do professor"
+              class="imagem-professor"
+              width="150"
+              height="150"
+            />
+          </div>
+        </div>
+        <div class="col-10">
+          <span style="margin-right: 10px; font-size: 10px"
+            > Topic {{ index + 1 }} / {{ numeroDeQuestoes }}</span
+          >
+          <p-progressBar
+            [value]="progresso"
+            [style]="{ height: '12px', marginBottom: '10px', fontSize: '10px' }"
+          ></p-progressBar>
+          <p>{{ questaoGuia?.questao }}</p>
+          <p style="color: black">{{ questaoGuia?.questaoResumida }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="limiteInteracao$.getValue() === 3" class="primeiraInteracao">
+      <div class="alternativas">
+        <div class="alternativa-item">
+          <input
+            type="radio"
+            [id]="'alternativaA'"
+            [name]="'alternativas'"
+            [value]="{
+              alternativa: 'A',
+              alternativaTexto: questaoGuia?.alternativaA
+            }"
+            [(ngModel)]="respostaSelecionadaPrimeiraInteracao"
+          />
+          <label [for]="'alternativaA'">{{ questaoGuia?.alternativaA }}</label>
+        </div>
+        <div class="alternativa-item">
+          <input
+            type="radio"
+            [id]="'alternativaB'"
+            [name]="'alternativas'"
+            [value]="{
+              alternativa: 'B',
+              alternativaTexto: questaoGuia?.alternativaB
+            }"
+            [(ngModel)]="respostaSelecionadaPrimeiraInteracao"
+          />
+          <label [for]="'alternativaB'">{{ questaoGuia?.alternativaB }}</label>
+        </div>
+        <div class="alternativa-item">
+          <input
+            type="radio"
+            [id]="'alternativaC'"
+            [name]="'alternativas'"
+            [value]="{
+              alternativa: 'C',
+              alternativaTexto: questaoGuia?.alternativaC
+            }"
+            [(ngModel)]="respostaSelecionadaPrimeiraInteracao"
+          />
+          <label [for]="'alternativaC'">{{ questaoGuia?.alternativaC }}</label>
+        </div>
+        <div class="alternativa-item">
+          <input
+            type="radio"
+            [id]="'alternativaD'"
+            [name]="'alternativas'"
+            [value]="{
+              alternativa: 'D',
+              alternativaTexto: questaoGuia?.alternativaD
+            }"
+            [(ngModel)]="respostaSelecionadaPrimeiraInteracao"
+          />
+          <label [for]="'alternativaD'">{{ questaoGuia?.alternativaD }}</label>
+        </div>
+      </div>
+      <div class="primeiraInteracaoOpcoes">
+        <button
+          [ngClass]="
+            respostaSelecionadaPrimeiraInteracao.alternativa
+              ? 'botaoAdicionar'
+              : 'botaoAdicionarDesabilitado'
+          "
+          [disabled]="!respostaSelecionadaPrimeiraInteracao.alternativa"
+          (click)="enviarMensagem()"
+        >
+        View answer
+        </button>
+        <!-- <button ngClass="botaoPular" (click)="irParaProximoTopico()">
+          Pular para próximo tópico
+        </button> -->
+      </div>
+    </div>
+    <div *ngIf="limiteInteracao$.getValue() !== 3">
+      <div class="chat" #chat>
+        <div *ngFor="let message of messages">
+          <p
+            [ngClass]="
+              message.sender === 'User'
+                ? 'chat-texto-professor'
+                : 'chat-texto-llm'
+            "
+          >
+            {{ message.content }}
+          </p>
+        </div>
+        <div class="loading-icon" *ngIf="loading">
+          <img
+            src="assets/images/loading.gif"
+            alt="Carregando..."
+            class="loading-image"
+          />
+        </div>
+      </div>
+
+      <div class="userInput" *ngIf="limiteInteracao$.getValue() > 0">
+        <textarea
+          [rows]="screenWidth <= 480 ? 2 : 1"
+          [(ngModel)]="userInput"
+          (keyup.enter)="enviarMensagem()"
+          placeholder="Continue conversando sobre esse tópico digitando aqui..."
+        >
+        </textarea>
+        <button
+          [ngClass]="
+            userInput.length >= 3
+              ? 'botaoAdicionar'
+              : 'botaoAdicionarDesabilitado'
+          "
+          [disabled]="userInput.length < 3"
+          (click)="enviarMensagem()"
+        >
+        Send
+        </button>
+      </div>
+    </div>
+
+    <!-- <ng-template #avisoLimite>
+      <div class="avisoLimite">
+        <ng-icon
+          name="hero-information-circle-solid"
+          [size]="getSizeForInformationIcon().toString()"
+        ></ng-icon>
+        <span>O limite de interações para este tópico foi atingido.</span>
+      </div>
+    </ng-template>
+  </div> -->
+
+    <div
+      class="topicoAnterior"
+      *ngIf="index > 0 && limiteInteracao$.getValue() < 2"
+    >
+      <button
+        [ngClass]="'botaoNavegacao'"
+        type="submit"
+        (click)="irParaTopicoAnterior()"
+      >
+        <ng-icon
+          name="hero-arrow-left-circle-solid"
+          [size]="getSizeForIcon().toString()"
+        ></ng-icon>
+        <div *ngIf="this.screenHeight > 768 && this.screenWidth > 438">
+          <p class="textoBotaoNavegacao">Back to previous topic</p>
+        </div>
+      </button>
+    </div>
+    <div class="proximoTopico" *ngIf="limiteInteracao$.getValue() < 2">
+      <button
+        [ngClass]="'botaoNavegacao'"
+        type="submit"
+        (click)="irParaProximoTopico()"
+      >
+        <ng-icon
+          name="hero-arrow-right-circle-solid"
+          [size]="getSizeForIcon().toString()"
+        ></ng-icon>
+        <div *ngIf="this.screenHeight > 768 && this.screenWidth > 438">
+          <p class="textoBotaoNavegacao">Go to next topic</p>
+        </div>
+      </button>
+    </div>
+  </div>
+  <div *ngIf="mostrarInstrucoes">
+    <app-instrucoes-modal></app-instrucoes-modal>
+  </div>
+
+  <ng-template #conviteModal let-modal>
+    <div class="modal-header">
+      <h4 class="modal-title">What did you think of this interaction?</h4>
+    </div>
+    <div class="modal-body">
+      <div class="avaliacao-item" *ngFor="let ponto of pontosDeAvaliacao">
+        <div class="avaliacao-item-main">
+          <span class="ponto-avaliacao">{{ ponto.titulo }}:</span>
+          <div class="estrelas" (mouseleave)="resetarEstrelas(ponto)">
+            <svg
+              *ngFor="let estrela of [1, 2, 3, 4, 5]; let i = index"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="star"
+              [ngClass]="{
+                ativa: i < ponto.estrelasAtivas
+              }"
+              (mouseenter)="atualizarEstrelas(ponto, i + 1)"
+              (click)="definirEstrelas(ponto, i + 1)"
+            >
+              <path
+                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.262 3.87a1 1 0 00.95.69h4.061c.969 0 1.371 1.24.588 1.81l-3.287 2.39a1 1 0 00-.364 1.118l1.263 3.87c.3.92-.755 1.688-1.54 1.118l-3.287-2.39a1 1 0 00-1.176 0l-3.287 2.39c-.785.57-1.84-.197-1.54-1.118l1.262-3.87a1 1 0 00-.364-1.118l-3.287-2.39c-.783-.57-.38-1.81.588-1.81h4.061a1 1 0 00.95-.69l1.262-3.87z"
+              /></svg><br />
+          </div>
+        </div>
+        <span class="ponto-avaliacao-descricao">{{ ponto.descricao }}</span
+        ><br />
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="questao">
+        On a scale where 1 is 'strongly disagree' and 5 is 'strongly agree',
+        how do you rate your agreement with the statement below?
+      </p>
+      <div class *ngIf="questaoTAM" class="afirmacao">
+        {{ questaoTAM.questao }}
+      </div>
+      <div *ngIf="questaoTAM && index <= 8">
+        <div class="tam-opcoes">
+          <div
+            *ngFor="let option of tamOptions"
+            style="display: inline-block; margin-right: 30px"
+          >
+            <label>
+              <input
+                type="radio"
+                name="opcaoSelecionada"
+                [value]="option.valor"
+                (click)="responderTamQuestao(option.valor)"
+              />
+              <p style="font-size: 12px">{{ option.valor }}</p>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-convite-footer">
+        <button
+          type="button"
+          class="btn btn-primary modal-convite-btn-sim"
+          (click)="irParaProximoTopico(); modal.close()"
+        >
+          Próximo cenário
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary modal-convite-btn-nao"
+          (click)="modal.close('fechado pelo usuário')"
+        >
+          Fechar
+        </button>
+      </div>
+    </div>
+  </ng-template>
+</div>

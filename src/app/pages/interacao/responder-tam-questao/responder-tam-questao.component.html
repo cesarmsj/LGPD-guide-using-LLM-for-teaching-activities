@@ -1,0 +1,69 @@
+<div class="container">
+  <div class="tamQuestao">
+    <ng-container *ngIf="!mostrarAgradecimento; else agradecimento">
+      <span style="margin-right: 10px; font-size: 10px;">Question {{index + 1}} / {{numeroDeQuestoes}}</span>
+        <p-progressBar
+          [value]="progresso"
+          [style]="{ height: '12px', marginBottom: '10px', fontSize: '10px' }"
+        ></p-progressBar>
+      <p *ngIf="questaoTAM" class="questao">
+        {{ questaoTAM.questao }}
+      </p>
+
+      <form class="opcoes" *ngIf="questaoTAM">
+        <p style="font-size: 10px; color: gray;">Rate your level of agreement/disagreement with the statement above</p>
+        <div
+          *ngFor="let option of options"
+          style="display: inline-block; margin-right: 30px"
+        >
+          <label>
+            <input
+              type="radio"
+              name="opcaoSelecionada"
+              [value]="option.valor"
+              [(ngModel)]="opcaoSelecionada"
+            />
+            <p style="font-size: 12px">{{ option.resposta }}</p>
+          </label>
+        </div>
+      </form>
+      <div class="navegacao" *ngIf="questaoTAM">
+        <button
+          *ngIf="index != 0"
+          [ngClass]="
+            opcaoSelecionada !== null && opcaoSelecionada !== undefined ? 'botaoNavegacao' : 'botaoNavegacaoDesativado'
+          "
+          type="submit"
+          [disabled]=" opcaoSelecionada === null || opcaoSelecionada === undefined"
+          (click)="opcaoSelecionada !== null && opcaoSelecionada !== undefined && irParaQuestaoAnterior(opcaoSelecionada)"
+        >
+          <ng-icon name="hero-arrow-left-solid" size="60"></ng-icon>
+          <p>Previous question</p>
+        </button>
+        <button
+          [ngClass]="
+            opcaoSelecionada !== null && opcaoSelecionada !== undefined ? 'botaoNavegacao' : 'botaoNavegacaoDesativado'
+          "
+          type="submit"
+          [disabled]=" opcaoSelecionada === null || opcaoSelecionada === undefined"
+          (click)="opcaoSelecionada !== null && opcaoSelecionada !== undefined && irParaProximaQuestao(opcaoSelecionada)"
+        >
+          <ng-icon name="hero-arrow-right-solid" size="60"></ng-icon>
+          <p>Next question</p>
+        </button>
+      </div>
+      <div class="navegacao">
+        <a
+          routerLink="/criar-interacao"
+          style="font-size: small; margin-top: 50px"
+          >Back to last interaction with the guide</a
+        >
+      </div>
+    </ng-container>
+    <ng-template #agradecimento>
+      <div class="agradecimento">
+        <p>Thank you for your participation!</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

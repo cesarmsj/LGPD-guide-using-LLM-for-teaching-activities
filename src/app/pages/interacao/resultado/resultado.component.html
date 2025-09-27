@@ -1,0 +1,19 @@
+<div class="container-fim">
+  <div class="mensagem-fim">
+    <p>You have completed all 10 scenarios. Your performance indicates proficiency in:</p>
+  </div>
+  <div class="container-acertos">
+    <p>{{ sessaoInfo.acertos }} / 10</p>
+  </div>
+  <div class="conviteTam">
+    <div (click)="irParaTAM()">
+      <p>
+        Now, we’d like to invite you to answer a few questions about your experience using this guide. Please click here to proceed to the guide evaluation.
+      </p>
+      <ng-icon
+        name="hero-arrow-right-circle-solid"
+        [size]="getSizeForIcon().toString()"
+      ></ng-icon>
+    </div>
+  </div>
+</div>

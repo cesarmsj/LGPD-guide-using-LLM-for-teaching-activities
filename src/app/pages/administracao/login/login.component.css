@@ -1,0 +1,28 @@
+#formulario {
+  margin-top: 100px;
+  color: #2667CA;
+  font-family: "Inter-Regular";
+  text-align: center;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 50px;
+}
+
+input {
+  margin: 10px;
+  height: 30px;
+  width: 250px;
+  border-color: #2667CA;
+  text-align: center;
+}
+
+button {
+  margin-top: 30px;
+  color: white;
+  background-color: #2667CA;
+  border: 0;
+  border-radius: 5px;
+  width: 100px;
+}

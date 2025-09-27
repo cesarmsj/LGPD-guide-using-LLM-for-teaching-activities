@@ -1,0 +1,32 @@
+.modal-header {
+  text-align: center !important;
+}
+
+@keyframes slideInFromTop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  margin: auto;
+  max-width: 500px;
+  animation: slideInFromTop 0.5s ease-out;
+}
+
+.btn-entendido {
+  background-color: #2667CA;
+}
+
+@media (max-width: 480px) {
+
+  .modal-content {
+    font-size: 12px;
+  }
+
+}

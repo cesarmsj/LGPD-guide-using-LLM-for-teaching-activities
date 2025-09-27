@@ -1,0 +1,30 @@
+[
+  {
+    "no": 1,
+    "pergunta-para-professor": "A Lei Geral de Proteção de Dados (LGPD) é uma legislação brasileira que regulamenta o tratamento de dados pessoais por organizações públicas e privadas. Você já ouviu falar sobre essa lei? Você sabe me dizer se na instituição de ensino onde você leciona, fala-se sobre a LGPD?",
+    "resposta-teste-professor": "Já ouvi falar sobre a LGPD e em minha universidade aplica-se essa lei",
+    "resposta-teste-professor-2": "Não sei nada sobre a LGPD e não sei se a faculdade aplica essa lei",
+    "complemento-resposta-professor": "Os Institutos de Ensino Superior precisam se adequar à LGPD? Me forneça uma resposta sem começar com 'sim,' e com no máximo dois parágrafos."
+  },
+  {
+    "no": 2,
+    "pergunta-para-professor": "Na LGPD, dados sensíveis são informações pessoais que podem gerar maior impacto sobre a privacidade e a intimidade das pessoas. Isso inclui dados relacionados à origem racial ou étnica, convicções religiosas, opiniões políticas, dados biométricos, relacionados à saúde ou a vida sexual. Você já trabalhou com estes tipos de dados dos alunos? Algum desses dados, foi você mesmo quem coletou? Com quais dados dos alunos você costuma trabalhar?",
+    "resposta-teste-professor": "Trabalho apenas com o nome do aluno, CPF e matricula",
+    "resposta-teste-professor-2": "Trabalho com vários dados dos alunos.",
+    "complemento-resposta-professor": "Para a LGPD, algum desses dados são sensíveis? Quais cuidados devo ter com esses dados? Quais outros tipos de dados existem, além dos sensíveis?"
+  },
+  {
+    "no": 3,
+    "pergunta-para-professor": "O DPO (Data Protection Office), também chamado de Encarregado dos dados, é responsável por garantir a conformidade com a LGPD e outras leis de proteção de dados. Você sabe quem é o DPO de sua instituição de ensino? Alguma vez, você precisou de seus serviços?",
+    "resposta-teste-professor": "O DPO é a fulana de tal, nunca precisei falar com ela.",
+    "resposta-teste-professor-2": "Não sei quem é.",
+    "complemento-resposta-professor": "Sobre o DPO, o professor respondeu a frase anterior. Qual a importância do DPO para uma instituição de ensino? Como o professor consegue entrar em contato com o DPO?"
+  },
+  {
+    "no": 4,
+    "pergunta-para-professor": "A Autoridade Nacional de Proteção de Dados (ANPD) é o órgão federal responsável por promover, fiscalizar e aplicar a LGPD. É a ANPD a responsável por aplicar as sanções previstas em Lei. Você já ouviu falar sobre a ANPD? Você gostaria de perguntar algo com relação às penalidades previstas na Lei?",
+    "resposta-teste-professor": "Quais são as penalidades da LGPD?",
+    "resposta-teste-professor-2": "Eu, professor, posso ser multado pela ANPD?",
+    "complemento-resposta-professor": "Com relação as penalidades previstas na LGPD, resposta a pergunta que o professor fez na frase anterior, caso seja uma pergunta."
+  }
+]

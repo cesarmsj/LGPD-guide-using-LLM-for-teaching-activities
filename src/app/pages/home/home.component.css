@@ -1,0 +1,32 @@
+#formulario {
+  flex: auto;
+}
+
+#formulario form {
+  font-size: 18px;
+  color: #2667CA;
+  font-family: "Inter-Regular";
+  margin: 30px 0 0 30%;
+}
+
+@media (max-width: 480px) {
+
+  .intro {
+    font-size: 12px;
+  }
+
+  .botaoLogout {
+    font-size: 12px;
+  }
+
+  pdf-viewer {
+    width: 90% !important;
+    height: 300px !important;
+  }
+
+  #formulario form {
+    font-size: 12px;
+    margin: 30px 0 0 20%;
+  }
+
+}

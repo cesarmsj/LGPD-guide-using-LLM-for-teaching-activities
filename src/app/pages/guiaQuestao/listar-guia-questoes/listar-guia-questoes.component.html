@@ -1,0 +1,55 @@
+<div class="container">
+  <div class="onde-estou">
+    <p><a routerLink="/admin">Administração</a> | Lista de Questões do Guia</p>
+  </div>
+
+  <div *ngIf="questoes$ | async; else loading">
+    <table class="questoes-tabela">
+      <thead>
+        <tr>
+          <th>Questão</th>
+          <th>Questão Resumida</th>
+          <th></th>
+          <!-- Coluna vazia para os links de editar/excluir -->
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let q of questoes$ | async">
+          <td [innerHTML]="q.questao | nl2br"></td>
+          <td [innerHTML]="q.questaoResumida | nl2br"></td>
+          <td class="actions">
+            <ng-icon
+              name="hero-pencil-solid"
+              size="20"
+              color="#2667CA"
+              (click)="irParaEdicao(q.key)"
+            ></ng-icon>
+            <ng-icon
+              name="hero-trash-solid"
+              size="20"
+              color="#CA2626"
+              (click)="excluirQuestao(q.key)"
+            ></ng-icon>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #loading>
+    <p>Nenhuma questão foi cadastrada ainda</p>
+  </ng-template>
+
+  <div class="options">
+    <a routerLink="/criar-guia-questao">
+      <div class="add-link">
+        <ng-icon
+          name="hero-plus-circle-solid"
+          size="20"
+          color="#2667CA"
+        ></ng-icon>
+        <span>Adicionar nova questão ao guia</span>
+      </div>
+    </a>
+  </div>
+</div>

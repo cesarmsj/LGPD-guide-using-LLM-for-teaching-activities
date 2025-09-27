@@ -1,0 +1,18 @@
+<div id="formulario">
+  <h1>Página do Administrador</h1>
+  <form [formGroup]="loginForm" (ngSubmit)="signIn()">
+    <label for="email">Email:
+      <input type="email" formControlName="email" placeholder="Informe seu email aqui"/>
+    </label>
+    <br>
+    <label for="password">Senha:
+      <input type="password" formControlName="password" placeholder="Informe sua senha aqui">
+    </label>
+    <br>
+    <button class="botaoLogin" type="submit">
+      <p>Entrar</p>
+    </button>
+  </form>
+
+
+</div>

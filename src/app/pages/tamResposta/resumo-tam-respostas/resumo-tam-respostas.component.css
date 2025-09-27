@@ -1,0 +1,53 @@
+.tabela-questoes table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  margin-top: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.tabela-questoes th, .tabela-questoes td {
+  padding: 10px 15px;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+}
+
+.tabela-questoes th {
+  background-color: #2667ca;
+  color: white;
+  font-weight: bold;
+}
+
+.tabela-questoes tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.tabela-questoes tr:hover {
+  background-color: #f1f1f1;
+}
+
+
+.export-column {
+  width: 30%;
+  display: flex;
+  align-items: flex-start; /* Alinha o botão ao topo */
+  justify-content: center;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.export-column button {
+  margin-top: 20px; /* Ajusta a margem superior do botão conforme necessário */
+  border: 1px solid rgba(0, 0, 0, 0.1); /* Borda fina */
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); /* Sombra leve */
+  font-size: 14px; /* Tamanho da fonte */
+  background-color: #2667ca; /* Cor de fundo */
+  color: white; /* Cor da fonte */
+  padding: 10px 20px; /* Espaçamento interno para um melhor visual */
+  cursor: pointer; /* Cursor de ponteiro ao passar sobre o botão */
+}
+
+.export-column button:hover {
+  background-color: #205a9f; /* Cor de fundo ao passar o mouse */
+}

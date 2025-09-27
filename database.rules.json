@@ -1,0 +1,35 @@
+{
+  "rules": {
+    "tamQuestoes": {
+      ".read": true,
+      ".write": true
+    },
+    "tamRespostas": {
+      ".read": true,
+      ".write": true,
+      ".indexOn": ["sessaoKey"]
+    },
+    "guiaQuestoes": {
+      ".read": true,
+      ".write": true
+    },
+    "sessoesProfessores": {
+      ".read": true,
+      ".write": true
+    },
+    "interacoes": {
+      ".read": true,
+      ".write": true,
+      ".indexOn": ["sessaoKey"]
+    },
+    "avaliacoes": {
+      ".read": true,
+      ".write": true,
+      ".indexOn": ["sessaoKey"]
+    },
+    "$other": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}

@@ -1,0 +1,37 @@
+<div class="container">
+  <div class="onde-estou">
+    <p><a routerLink="/admin">Administração</a> | <a routerLink="/sessoes">Sessões registradas</a> | Sessões por data</p>
+  </div>
+
+  <div class="content">
+    <div *ngIf="carregando" class="carregando">Carregando sessões...</div>
+
+    <div *ngIf="erro" class="erro">
+      {{ erro }}
+    </div>
+
+    <div *ngIf="!carregando && !erro">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Sessões</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let sessoes of sessoesPorData$ | async">
+            <td>{{ sessoes.data }}</td>
+            <td>
+              {{ sessoes.numeroSessoes }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Gráfico -->
+    <div class="chart-container">
+      <div id="chart_div"></div>
+    </div>
+  </div>
+
+</div>

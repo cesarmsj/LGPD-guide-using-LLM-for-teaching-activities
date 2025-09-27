@@ -1,0 +1,87 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.tamQuestao {
+  color: #2667ca;
+  margin-top: 50px;
+  font-family: "Inter-SemiBold";
+}
+
+.questao {
+  font-size: 22px;
+}
+
+.opcoes {
+  font-size: 18px;
+  margin-top: 100px;
+}
+
+.opcoes label {
+  display: inline-block;
+  margin-left: 30px;
+  margin-bottom: 50px;
+}
+
+.tamQuestao {
+  color: #2667ca;
+  margin-top: 50px;
+  font-family: "Inter-SemiBold";
+  font-size: 22px;
+}
+
+.navegacao {
+  display: flex;
+  justify-content: space-around;
+}
+
+.botaoNavegacao:hover {
+  color: #1c4a77;
+
+}
+
+.botaoNavegacao {
+  align-items: center;
+  color: #2667ca;
+  font-size: 18px;
+  text-align: center;
+  background: none;
+  border: none;
+}
+
+.botaoNavegacaoDesativado {
+  color: gray;
+  font-size: 14px;
+  text-align: center;
+  background: none;
+  border: none;
+}
+
+@media (max-width: 480px) {
+
+  .questao {
+    font-size: 18px;
+  }
+
+  .opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 50px;
+  }
+
+  .opcoes label {
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+    margin-bottom: 20px;
+  }
+
+  .opcoes label input {
+    margin-right: 5px;
+  }
+}

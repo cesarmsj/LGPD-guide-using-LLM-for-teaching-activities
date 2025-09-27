@@ -1,0 +1,37 @@
+.cabecalho {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin: 2% 0;
+
+}
+
+.titulo {
+  color: #2667CA;
+  font-family: "Inter-Bold";
+  font-size: 56px;
+}
+
+.botaoLogout {
+  float: right;
+  color: #2667CA;
+  font-size: 14px;
+  font-family: "Inter-Regular";
+}
+
+@media (max-width: 480px) {
+
+  .titulo {
+    font-size: 18px;
+  }
+
+  .botaoLogout {
+    font-size: 12px;
+  }
+}
+
+@media (max-height: 768px) {
+  .titulo {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,42 @@
+<div class="container">
+  <div class="onde-estou">
+    <p>
+      <a routerLink="/admin">Administração</a> | Lista de Questões do TAM
+    </p>
+  </div>
+
+  <div class="content">
+    <div *ngIf="questoesKeys.length > 0" class="tabela-questoes">
+      <table>
+        <thead>
+          <tr>
+            <th>Questão</th>
+            <th>Discordo Totalmente</th>
+            <th>Discordo</th>
+            <th>Não sei dizer</th>
+            <th>Concordo</th>
+            <th>Concordo Totalmente</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let questaoKey of questoesKeys">
+            <td>{{ getRespostas(questaoKey)[0].questao }}</td>
+            <td>{{ getCount(questaoKey, 1) }}</td>
+            <td>{{ getCount(questaoKey, 2) }}</td>
+            <td>{{ getCount(questaoKey, 3) }}</td>
+            <td>{{ getCount(questaoKey, 4) }}</td>
+            <td>{{ getCount(questaoKey, 5) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="questoesKeys.length === 0">
+      <p>Nenhuma resposta encontrada.</p>
+    </div>
+
+    <div class="export-column">
+      <button (click)="exportToCSV()">Exportar para CSV</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+/* Grupo container */
+.grupo-container {
+  margin-top: 20px;
+}
+
+/* Questão e Questão Resumida */
+.grupo-detalhes p {
+  font-size: 14px; /* Fonte menor */
+  font-weight: bold; /* Negrito */
+  margin: 5px 0;
+}
+
+.grupo-detalhes .linha-azul {
+  width: 100%;
+  height: 2px;
+  background-color: #2667ca; /* Azul primário */
+  margin: 5px 0 10px; /* Espaçamento */
+}
+
+/* Grupo interações */
+.grupo-interacoes h2 {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.grupo-interacoes p {
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.criterios {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.criterio {
+  display: flex;
+  align-items: center;
+}
+
+.estrelas {
+  display: inline-flex;
+  margin-left: 5px; /* Espaçamento entre o texto do critério e as estrelas */
+}
+
+.star {
+  width: 16px;
+  height: 16px;
+  color: #ccc; /* Cor padrão das estrelas */
+}
+
+.star.ativa {
+  color: #ffc107; /* Cor das estrelas ativas */
+}

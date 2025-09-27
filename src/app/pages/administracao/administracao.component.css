@@ -1,0 +1,21 @@
+a {
+  text-decoration: none;
+}
+
+.opcoes {
+  margin-top: 30px;
+  margin-left: 10%;
+  color: #2667CA;
+  font-family: "Inter-Bold";
+  font-size: 16px;
+  line-height: 30px;
+}
+
+.opcoes:hover {
+  margin-top: 30px;
+  margin-left: 10%;
+  color: red;
+  font-family: "Inter-Bold";
+  font-size: 16px;
+  line-height: 30px;
+}

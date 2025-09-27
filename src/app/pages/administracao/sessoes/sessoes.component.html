@@ -1,0 +1,69 @@
+<div class="container">
+  <div class="onde-estou">
+    <p><a routerLink="/admin">Administração</a> | Sessões registradas</p>
+  </div>
+
+  <div class="geral">
+    <span>Nº de sessões registradas: {{ (sessoes$ | async)?.length }}</span><br>
+    <span>Nº de sessões onde o professor informou ser seu primeiro uso: {{ sessoesPrimeiroUso$ | async }}</span><br>
+    <span>Nº de sessões vazias: {{sessoesSemInteracoes$ | async}} (sem qualquer interação, nem resposta ao TAM, nem avaliação)</span><br>
+    <span>Nº de sessões sem qualquer interação: {{sessoesSemInteracoes$ | async}}</span><br>
+    <span>Nº de sessões que não responderam o TAM: {{sessoesSemTAM$ | async}}</span><br>
+    <span>Data com maior número de sessões: {{dataComMaisSessoes$ | async}}</span><br>
+    <span>Média de interações por sessão: {{ (metricasPorSessao$ | async)?.media ?? 0 | numberFormat:2 }}
+      (Desvio Padrão: {{ (metricasPorSessao$ | async)?.desvioPadrao ?? 0 | numberFormat:2 }})</span><br>
+      <span>
+        Maior número de interações em uma sessão:
+        {{ (metricasPorSessao$ | async)?.maximo ?? 0 | numberFormat:0 }}
+        (<a [routerLink]="['/listar-interacoes', (metricasPorSessao$ | async)?.maximoSessaoKey]">
+          Ver sessão com maior número de interações
+        </a>)
+      </span><br>
+
+    <span>Menor número de interações em uma sessão: {{ (metricasPorSessao$ | async)?.minimo ?? 0 | numberFormat:0 }}</span><br>
+    <a routerLink="/sessoes-por-data">Ver quantidade de sessões por data</a><br><br>
+  </div>
+
+  <div class="tabela-container" *ngIf="sessoes$ | async as sessoes; else loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Identificador</th>
+          <th>Data</th>
+          <th>Primeiro Uso</th>
+          <th>Nº de Acertos</th>
+          <th></th> <!-- Coluna para Interações -->
+          <th></th> <!-- Coluna para TAM Respostas -->
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let sessao of sessoes; let i = index">
+          <td>{{ sessao.key }}</td>
+          <td>{{ sessao.dataHoraInicio | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ sessao.primeiroUso ? 'Sim' : 'Não' }}</td>
+          <td>{{ sessao.acertos || 0 }}</td>
+          <td *ngIf="sessao.key">
+            <button
+              (click)="irParaListarInteracoes(sessao.key)"
+              class="link-button"
+            >
+              Interações
+            </button>
+          </td>
+          <td *ngIf="sessao.key">
+            <button
+              (click)="irParaTAMRespostas(sessao.key, i)"
+              class="link-button"
+            >
+              Respostas ao TAM
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #loading>
+    <p>Nenhuma sessão foi registrada ainda</p>
+  </ng-template>
+</div>

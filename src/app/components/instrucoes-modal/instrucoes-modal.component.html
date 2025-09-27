@@ -1,0 +1,23 @@
+<ng-template #instrucoesModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Instructions</h4>
+  </div>
+  <div class="modal-body">
+    <p>
+      In this guide, you will follow teacher Carlos through ten different scenarios.
+      Your first interaction will be via a multiple‑choice question. Then, you can chat freely with the guide,
+      ask questions, and explore the topic. To move on to the next scenario,
+      you must send at least one message. At the end of the 10 topics,
+      we will show you the number of correct answers and invite you to rate the system.
+    </p>
+  </div>
+  <div class="modal-footer">
+    <button
+      type="button"
+      class="btn btn-primary btn-entendido"
+      (click)="modal.close()"
+    >
+      Got it
+    </button>
+  </div>
+</ng-template>

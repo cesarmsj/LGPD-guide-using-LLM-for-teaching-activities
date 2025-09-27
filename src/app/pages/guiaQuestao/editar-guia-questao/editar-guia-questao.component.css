@@ -1,0 +1,8 @@
+.scrollable-container {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.alternativaCorreta {
+  margin: 0 10px;
+}
